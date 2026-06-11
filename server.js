@@ -30,7 +30,7 @@ app.get('/', (req, res) => {
 // Add this to your server.js
 app.get('/api/matches', async (req, res) => {
     try {
-        const response = await fetch('https://api.football-data.org/v4/competitions/PL/matches', {
+        const response = await fetch('https://api.football-data.org/v4/competitions/WC/matches', {
             headers: { 'X-Auth-Token': '25c987f7e67e43bba95b2cb2631ed6c7' } // Put your key here
         });
         const data = await response.json();
