@@ -30,3 +30,20 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+
+// --- TEST TRIGGER ROUTE ---
+app.get('/test-goal', (req, res) => {
+    const payload = JSON.stringify({
+        title: '⚽ GOAL!',
+        body: 'Real Madrid just scored! Current Score: 1-0'
+    });
+
+    // Send the notification to all subscribed devices
+    let successCount = 0;
+    subscriptions.forEach(sub => {
+        webpush.sendNotification(sub, payload).catch(err => console.error('Push error:', err));
+        successCount++;
+    });
+
+    res.send(`Fake goal alert sent to ${successCount} device(s)!`);
+});
