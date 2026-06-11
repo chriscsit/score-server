@@ -30,6 +30,18 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+// Add this to your server.js
+app.get('/api/matches', async (req, res) => {
+    try {
+        const response = await fetch('https://api.football-data.org/v4/competitions/PL/matches', {
+            headers: { 'X-Auth-Token': '25c987f7e67e43bba95b2cb2631ed6c7' } // Put your key here
+        });
+        const data = await response.json();
+        res.json(data);
+    } catch (error) {
+        res.status(500).send('Error fetching data');
+    }
+});
 
 // --- TEST TRIGGER ROUTE ---
 app.get('/test-goal', (req, res) => {
