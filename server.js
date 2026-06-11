@@ -9,8 +9,8 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // You will generate and replace these shortly
-const publicVapidKey = 'REPLACE_ME_PUBLIC';
-const privateVapidKey = 'REPLACE_ME_PRIVATE';
+const publicVapidKey = 'BG2qpZzherTlEzWal1RrdDR6vNe1Xt9JHptz3BoPLiYQhiMbUajepLFIP3oXZ6OqpqrTdDaqqYIz_nB7H9XqD8E';
+const privateVapidKey = 'fTSoFLg-qo-OGX5a9RLQBQvQsEKh1E1w60VJBKH-WOs';
 
 webpush.setVapidDetails('mailto:test@yourdomain.com', publicVapidKey, privateVapidKey);
 
