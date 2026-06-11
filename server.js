@@ -27,9 +27,6 @@ app.post('/subscribe', (req, res) => {
 app.get('/', (req, res) => {
     res.send('Score Server is running.');
 });
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
 // Add this to your server.js
 app.get('/api/matches', async (req, res) => {
     try {
@@ -42,6 +39,9 @@ app.get('/api/matches', async (req, res) => {
         res.status(500).send('Error fetching data');
     }
 });
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
+
 
 // --- TEST TRIGGER ROUTE ---
 app.get('/test-goal', (req, res) => {
